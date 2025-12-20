@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: faas-proxy
+  namespace: provision-handler
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      workload.user.cattle.io/workloadselector: apps.deployment-provision-handler-faas-proxy
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        workload.user.cattle.io/workloadselector: apps.deployment-provision-handler-faas-proxy
+    spec:
+      containers:
+        - image: >-
+            gitpcomp.di.uoa.gr:5050/pcomp/eo4eu/systems/provision/openfaas-functions:proxy
+          name: faas-proxy
+          imagePullPolicy: Always
+          volumeMounts:
+            - mountPath: /configmaps/eo4eu
+              name: eo4eu-configmap
+              readOnly: true
+            - mountPath: /configmaps/datasources
+              name: datasources-config
+              readOnly: true
+            - mountPath: /configmaps/kafka
+              name: kafka
+              readOnly: true
+            - mountPath: /configmaps/s3-access
+              name: s3-access
+              readOnly: true
+            - mountPath: /configmaps/s3
+              name: s3
+              readOnly: true
+            - mountPath: /secrets/s3-access-scr
+              name: s3-access-scr
+      imagePullSecrets:
+        - name: faas.reg
+      volumes:
+        - configMap:
+            name: eo4eu-configmap
+          name: eo4eu-configmap
+        - configMap:
+            name: datasources-config
+          name: datasources-config
+        - configMap:
+            name: kafka
+          name: kafka
+        - configMap:
+            name: s3
+          name: s3
+        - configMap:
+            name: s3-access
+          name: s3-access
+        - name: s3-access-scr
+          secret:
+            defaultMode: 420
+            secretName: s3-access-scr

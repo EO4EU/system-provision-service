@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: proof-of-concept
+  labels:
+    faas_function: proof-of-concept
+  namespace: openfaas-fn
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      faas_function: proof-of-concept
+  template:
+    metadata:
+      labels:
+        faas_function: proof-of-concept
+      name: proof-of-concept
+    spec:
+      containers:
+        - image: >-
+            gitpcomp.di.uoa.gr:5050/pcomp/eo4eu/systems/provision/openfaas-functions
+          imagePullPolicy: Always
+          name: proof-of-concept
+          volumeMounts:
+            - mountPath: /configmaps/s3-access
+              name: s3-access
+              readOnly: true
+            - mountPath: /configmaps/s3
+              name: s3
+              readOnly: true
+            - mountPath: /secrets/s3-access-scr
+              name: s3-access-scr
+          ports:
+            - containerPort: 8080
+              name: http
+              protocol: TCP
+      imagePullSecrets:
+#        - name: eo4eu.reg
+        - name: faas.reg
+      volumes:
+        - configMap:
+            name: s3
+          name: s3
+        - configMap:
+            name: s3-access
+          name: s3-access
+        - name: s3-access-scr
+          secret:
+            defaultMode: 420
+            secretName: s3-access-scr

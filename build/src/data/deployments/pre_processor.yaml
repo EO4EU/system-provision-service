@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pre-processor
+  namespace: provision-handler
+  labels:
+    workload.user.cattle.io/workloadselector: apps.deployment-provision-handler-pre-processor
+spec:
+  selector:
+    matchLabels:
+      workload.user.cattle.io/workloadselector: apps.deployment-provision-handler-pre-processor
+  template:
+    metadata:
+      labels:
+        workload.user.cattle.io/workloadselector: apps.deployment-provision-handler-pre-processor
+    spec:
+      containers:
+        - image: registry.apps.eo4eu.eu/eo4eu/eo4eu-provision-handler/pre-pro:dev
+          imagePullPolicy: Always
+          name: pre-processor
+          volumeMounts:
+            - mountPath: /configmaps/eo4eu
+              name: eo4eu-configmap
+              readOnly: true
+            - mountPath: /configmaps/datasources
+              name: datasources-config
+              readOnly: true
+            - mountPath: /configmaps/kafka
+              name: kafka
+              readOnly: true
+            - mountPath: /configmaps/s3-access
+              name: s3-access
+              readOnly: true
+            - mountPath: /configmaps/s3
+              name: s3
+              readOnly: true
+            - mountPath: /secrets/s3-access-scr
+              name: s3-access-scr
+            - mountPath: /secrets/eumetsat-scr
+              name: eumetsat-secret
+              readOnly: true
+#            - mountPath: /mnt/storage
+#              name: storage
+      imagePullSecrets:
+        - name: pcomp.reg
+      volumes:
+        - configMap:
+            name: eo4eu-configmap
+          name: eo4eu-configmap
+        - configMap:
+            name: datasources-config
+          name: datasources-config
+        - configMap:
+            name: kafka
+          name: kafka
+        - configMap:
+            name: s3
+          name: s3
+        - configMap:
+            name: s3-access
+          name: s3-access
+        - name: s3-access-scr
+          secret:
+            defaultMode: 420
+            secretName: s3-access-scr
+        - name: eumetsat-secret
+          secret:
+              defaultMode: 420
+              secretName: eumetsat-scr
+#        - name: storage
+#          persistentVolumeClaim:
+#            claimName: storage-volume

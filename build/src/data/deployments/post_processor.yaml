@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: post-pro
+  namespace: provision-handler
+  labels:
+    workload.user.cattle.io/workloadselector: apps.deployment-post-processor
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      workload.user.cattle.io/workloadselector: apps.deployment-post-processor
+  template:
+    metadata:
+      labels:
+        workload.user.cattle.io/workloadselector: apps.deployment-post-processor
+    spec:
+      containers:
+        - image: registry.apps.eo4eu.eu/eo4eu/eo4eu-provision-handler/post-pro:dev
+          imagePullPolicy: Always
+          name: post-pro
+          volumeMounts:
+            - mountPath: /configmaps/eo4eu
+              name: eo4eu-configmap
+              readOnly: true
+            - mountPath: /configmaps/datasources
+              name: datasources-config
+              readOnly: true
+            - mountPath: /configmaps/kafka
+              name: kafka
+              readOnly: true
+            - mountPath: /configmaps/s3-access
+              name: s3-access
+              readOnly: true
+            - mountPath: /configmaps/s3
+              name: s3
+              readOnly: true
+            - mountPath: /secrets/s3-access-scr
+              name: s3-access-scr
+              readOnly: true
+            - mountPath: /secrets/els-access-scr
+              name: els-access-scr
+              readOnly: true
+      imagePullSecrets:
+        - name: regcred
+      volumes:
+        - configMap:
+            name: eo4eu-configmap
+          name: eo4eu-configmap
+        - configMap:
+            name: datasources-config
+          name: datasources-config
+        - configMap:
+            name: kafka
+          name: kafka
+        - configMap:
+            name: s3
+          name: s3
+        - configMap:
+            name: s3-access
+          name: s3-access
+        - name: s3-access-scr
+          secret:
+            secretName: s3-access-scr
+        - name: els-access-scr
+          secret:
+            secretName: els-access-scr

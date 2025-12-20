@@ -1,0 +1,28 @@
+apiVersion: opensearch.opster.io/v1
+kind: OpenSearchCluster
+metadata:
+  name: opensearch-test-cluster
+  namespace: provision-handler
+spec:
+  general:
+    serviceName: opensearch-test-cluster
+    version: 2.3.0
+  dashboards:
+    enable: false
+    version: 2.3.0
+    replicas: 1
+  nodePools:
+    - component: nodes
+      replicas: 1
+      diskSize: "50Gi"
+      nodeSelector:
+      resources:
+         requests:
+            memory: "20Gi"
+            cpu: "500m"
+         limits:
+            memory: "40Gi"
+            cpu: "500m"
+      roles:
+        - "cluster_manager"
+        - "data"

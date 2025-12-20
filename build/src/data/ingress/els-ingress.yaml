@@ -1,0 +1,38 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    cert-manager.io/cluster-issuer: cineca-eo4eu-ope-clusterissuer
+    external-dns.alpha.kubernetes.io/hostname: elsworkflow.dev.apps.eo4eu.eu
+    external-dns.alpha.kubernetes.io/target: 131.175.205.81
+  labels:
+    objectset.rio.cattle.io/hash: 0794f5833ad206b5766dfc6937644b3f70f32409
+  name: els-workflow-ingress
+  namespace: 73be30b2-da98-430c-9e33-65a39ad40f64
+  uid: 5be14a7e-7ad2-42a2-9d5d-4b2e4401787f
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: elsworkflow.dev.apps.eo4eu.eu
+      http:
+        paths:
+          - backend:
+              service:
+                name: elasticsearch
+                port:
+                  number: 9200
+            path: /
+            pathType: Prefix
+  tls:
+    - hosts:
+        - elsworkflow.dev.apps.eo4eu.eu
+      secretName: els-workflow-tls
+status:
+  loadBalancer:
+    ingress:
+      - ip: 10.16.8.10
+      - ip: 10.16.8.118
+      - ip: 10.16.8.179
+      - ip: 10.16.8.232
+      - ip: 10.16.8.84
+      - ip: 131.175.204.189

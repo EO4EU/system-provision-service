@@ -1,0 +1,257 @@
+default_context:
+  chart_name: "provision-service"
+  chart_namespace: "provision-handler"
+  chart_version: "0.4.12"
+  need_dep_chart: "no"
+  include_deployment: "yes"
+  deployment_image_repo: "registry.apps.eo4eu.eu/eo4eu/eo4eu-provision-handler/provision-service"
+  deployment_image_tag: "655d409a1c6b22ea6e1181e636b5985da84999b0"
+  deployment_image_pull_policy: "Always"
+  deployment_vault_secret: "provision-access"
+  deployment_image_secret: "regcred"
+  deployment_http_port: "8000"
+  deployment_environment_label: "development"
+  deployment_service_label: "Platform_Orchestrator"
+  deployment_component_label: "provision-service"
+  include_liveness_probe: "yes"
+  include_readiness_probe: "yes"
+  include_ingress: "no"
+  include_configmap: "no"
+  include_database: "no"
+  include_service: "yes"
+  service_http_port: "8000"
+  include_external_vault_secret: "yes"
+  external_vault_secret_data:
+    "data": [
+      {
+        secret_key: "eo4eu_environment",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "eo4eu_environment"
+      },
+      {
+        secret_key: "ADAM_KEY",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "ADAM_KEY"
+      },
+      {
+        secret_key: "ADAM_URL",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "ADAM_URL"
+      },
+      {
+        secret_key: "ADS_KEY",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "ADS_KEY"
+      },
+      {
+        secret_key: "ADS_URL",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "ADS_URL"
+      },
+      {
+        secret_key: "AWS_ACCESS_ID",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "AWS_ACCESS_ID"
+      },
+      {
+        secret_key: "AWS_ACCESS_ID_B64",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "AWS_ACCESS_ID_B64"
+      },
+      {
+        secret_key: "AWS_ACCESS_KEY",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "AWS_ACCESS_KEY"
+      },
+      {
+        secret_key: "AWS_ACCESS_KEY_B64",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "AWS_ACCESS_KEY_B64"
+      },
+      {
+        secret_key: "CDS_KEY",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "CDS_KEY"
+      },
+      {
+        secret_key: "CDS_URL",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "CDS_URL"
+      },
+      {
+        secret_key: "DDS_KEY",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "DDS_KEY"
+      },
+      {
+        secret_key: "DDS_URL",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "DDS_URL"
+      },
+      {
+        secret_key: "de_user_email",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "de_user_email"
+      },
+      {
+        secret_key: "de_api_key",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "de_api_key"
+      },
+      {
+        secret_key: "DEBUG",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "DEBUG"
+      },
+      {
+        secret_key: "REGION_NAME",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "REGION_NAME"
+      },
+      {
+        secret_key: "RESOURCE_TYPE",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "RESOURCE_TYPE"
+      },
+      {
+        secret_key: "S3_ENDPOINT_URL",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "S3_ENDPOINT_URL"
+      },
+      {
+        secret_key: "approle_role_id",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "approle_role_id"
+      },
+      {
+        secret_key: "approle_secret_id",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "approle_secret_id"
+      },
+      {
+        secret_key: "aws_access_key_id",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "aws_access_key_id"
+      },
+      {
+        secret_key: "aws_secret_access_key",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "aws_secret_access_key"
+      },
+      {
+        secret_key: "domain",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "domain"
+      },
+      {
+        secret_key: "eumetsat_sftp_pass",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "eumetsat_sftp_pass"
+      },
+      {
+        secret_key: "eumetsat_sftp_pass_daily",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "eumetsat_sftp_pass_daily"
+      },
+      {
+        secret_key: "eumetsat_sftp_user",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "eumetsat_sftp_user"
+      },
+      {
+        secret_key: "eumetsat_sftp_user_daily",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "eumetsat_sftp_user_daily"
+      },
+      {
+        secret_key: "old_domain",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "old_domain"
+      },
+      {
+        secret_key: "old_token",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "old_token"
+      },
+      {
+        secret_key: "old_username",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "old_username"
+      },
+      {
+        secret_key: "token",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "token"
+      },
+      {
+        secret_key: "username",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "username"
+      },
+      {
+        secret_key: "vault_url",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "vault_url"
+      },
+      {
+        secret_key: "sentinelhub_client_secret",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "sentinelhub_client_secret"
+      },
+      {
+        secret_key: "sentinelhub_client_id",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "sentinelhub_client_id"
+      },
+      {
+        secret_key: "cloudflare_id",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "cloudflare_id"
+      },
+      {
+        secret_key: "cloudflare_secret",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "cloudflare_secret"
+      },
+      {
+        secret_key: "post_pro_client_id",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "post_pro_client_id"
+      },
+      {
+        secret_key: "post_pro_client_secret",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "post_pro_client_secret"
+      },
+      {
+        secret_key: "opensearch_client_id",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "opensearch_client_id"
+      },
+      {
+        secret_key: "opensearch_client_secret",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "opensearch_client_secret"
+      },
+      {
+        secret_key: "opensearch_url",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "opensearch_url"
+      },
+      {
+        secret_key: "opensearch_auth_url",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/provision-access-dev",
+        vault_secret_property: "opensearch_auth_url"
+      }
+    ]
+  include_external_registry_secret: "yes"
+  external_registry_secret_name: "regcred"
+  k8s_registry_secret_name: "regcred"
+  external_registry_secret_data:
+    "data": [
+      {
+        secret_key: "dockerconfigjson",
+        vault_secret_key: "eo4eu-cicd/registry_pull_secret/eo4eu-provision-handler/provision-service",
+        vault_secret_property: ".dockerconfigjson"
+      }
+    ]

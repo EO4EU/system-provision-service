@@ -1,0 +1,8 @@
+apiVersion: v1
+data:
+  bootstrap_servers: bootstrap.dev.wekeo.apps.eo4eu.eu:443
+  internal_bootstrap_servers: wekeo-kafka-kafka-bootstrap.kafka.svc:9092
+kind: ConfigMap
+metadata:
+  name: kafka
+  namespace: provision-handler

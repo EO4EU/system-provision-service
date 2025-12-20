@@ -1,0 +1,20 @@
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: test
+  namespace: provision-handler
+spec:
+  receivers:
+    - name: webhook-2
+      webhookConfigs:
+        - httpConfig:
+            tlsConfig: {}
+          sendResolved: false
+          url: http://webhook.provision-handler:8000/webhook
+  route:
+    groupBy: []
+    groupInterval: 30s
+    groupWait: 30s
+    matchers: []
+    receiver: webhook-2
+    repeatInterval: 30s

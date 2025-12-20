@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kb-workflow-ingress
+  namespace: elk-clr
+spec:
+  defaultBackend:
+    service:
+      name: kibana
+      port:
+        number: 5601
+  ingressClassName: nginx
+  rules:
+    - host: kbworkflow.dev.wekeo.apps.eo4eu.eu
+      http:
+        paths:
+          - backend:
+              service:
+                name: kibana
+                port:
+                  number: 5601
+            path: /
+            pathType: Prefix
+  tls:
+    - hosts:
+        - kbworkflow.dev.wekeo.apps.eo4eu.eu
+      secretName: workflow-dev-wekeo-wildcart-cert

@@ -1,0 +1,27 @@
+# this is an example from Armagan. With this configuration you can create an Ingress controller
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    cert-manager.io/cluster-issuer: cineca-eo4eu-ope-clusterissuer # set your clusterIssuer for cert-manager
+    external-dns.alpha.kubernetes.io/hostname: kg-web-proto.dev.apps.eo4eu.eu # set your own dns domain name under <name>.dev.apps.eo4eu.eu
+    external-dns.alpha.kubernetes.io/target: 131.175.205.81 # use the same IP. this is static.
+  name: kg-web-proto-ingress
+  namespace: kg-web-proto
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: kg-web-proto.dev.apps.eo4eu.eu # your domain again
+      http:
+        paths:
+          - backend:
+              service:
+                name: kg-web-proto-service
+                port:
+                  number: 80
+            path: /
+            pathType: Prefix
+  tls:
+    - hosts:
+        - kg-web-proto.dev.apps.eo4eu.eu # same domain again
+      secretName: kg-web-proto-cert # your ssl secret name, you can set this to anything.

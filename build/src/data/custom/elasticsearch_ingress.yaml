@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: elk-workflow-ingress
+  namespace: elk-clr
+spec:
+  defaultBackend:
+    service:
+      name: elasticsearch
+      port:
+        number: 9200
+  ingressClassName: nginx
+  rules:
+    - host: elkworkflow.dev.apps.eo4eu.eu
+      http:
+        paths:
+          - backend:
+              service:
+                name: elasticsearch
+                port:
+                  number: 9200
+            path: /
+            pathType: Prefix
+  tls:
+    - hosts:
+        - elkworkflow.dev.apps.eo4eu.eu
+      secretName: elk-workflow-tls

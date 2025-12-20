@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: demo-app-monitor
+  namespace: default
+  labels:
+    app: demo-monitored
+spec:
+  selector:
+    matchLabels:
+      app: demo-monitored
+  endpoints:
+  - port: metrics
+  namespaceSelector:
+    matchNames:
+    - default
+

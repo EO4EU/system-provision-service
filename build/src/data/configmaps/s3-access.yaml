@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  endpoint_url: https://ecmwf.dpi.wekeo.eu:8080
+  region_name: us-east-1
+  resource_type: s3
+kind: ConfigMap
+metadata:
+  name: s3-access
+  namespace: provision-handler
